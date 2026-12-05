@@ -44,14 +44,16 @@ when two attaches after the probe both get every response. Probe kinds:
 The [repro workflow](../../actions/workflows/repro.yml) runs the script on
 GitHub-hosted runners (Python 3.12) against `microsoft/debugpy` main and against
 the fix branch. Each job's summary has the full table for that run. Successful
-runs out of 10 in the first run:
+runs out of 10 in [run 47527416039](https://github.com/kuro-log1/debugpy-1308-repro/actions/runs/47527416039)
+(main at 5e66392, fix at e8c1f71; runner images ubuntu-26.04,
+windows-2025-vs2026 and macos-26-arm64):
 
 | probe | Linux main | Linux fix | Windows main | Windows fix | macOS main | macOS fix |
 |---|---|---|---|---|---|---|
 | none | 10 | 10 | 10 | 10 | 10 | 10 |
-| close | 0 | 10 | 8 | 10 | 0 | 10 |
-| reset | 0 | 10 | 7 | 10 | 0 | 10 |
-| read | 0 | 10 | 6 | 10 | 8 | 10 |
+| close | 0 | 10 | 3 | 10 | 0 | 10 |
+| reset | 0 | 10 | 6 | 10 | 0 | 10 |
+| read | 0 | 10 | 4 | 10 | 7 | 10 |
 | wait | 10 | 10 | 10 | 10 | 10 | 10 |
 
 It is a race, so on Windows only some runs hit it.
