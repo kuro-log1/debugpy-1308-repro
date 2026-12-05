@@ -1,0 +1,52 @@
+name: repro
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  FIX_REPO: kuro-log1/debugpy
+  FIX_REF: fix-1308-accept-loop
+
+jobs:
+  repro:
+    name: ${{ matrix.debugpy }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        debugpy: [main, fix]
+        include:
+          - debugpy: main
+            expect: wedge
+          - debugpy: fix
+            expect: ok
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out debugpy main
+        if: matrix.debugpy == 'main'
+        uses: actions/checkout@v4
+        with:
+          repository: microsoft/debugpy
+          ref: main
+          path: debugpy-src
+
+      - name: Check out the fix
+        if: matrix.debugpy == 'fix'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.FIX_REPO }}
+          ref: ${{ env.FIX_REF }}
+          path: debugpy-src
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: python -m pip install psutil
+
+      - name: Run the reproduction
+        run: python repro.py --debugpy-src debugpy-src --expect ${{ matrix.expect }}
