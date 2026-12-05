@@ -41,19 +41,20 @@ when two attaches after the probe both get every response. Probe kinds:
 
 ## Results
 
-On Linux (Python 3.13), out of 10 runs each:
+The [repro workflow](../../actions/workflows/repro.yml) runs the script on
+GitHub-hosted runners (Python 3.12) against `microsoft/debugpy` main and against
+the fix branch. Each job's summary has the full table for that run. Successful
+runs out of 10 in the first run:
 
-| probe | debugpy main | with the fix |
-|---|---|---|
-| none | 10 | 10 |
-| close | 0 | 10 |
-| reset | 0 | 10 |
-| read | 0 | 10 |
-| wait | 10 | 10 |
+| probe | Linux main | Linux fix | Windows main | Windows fix | macOS main | macOS fix |
+|---|---|---|---|---|---|---|
+| none | 10 | 10 | 10 | 10 | 10 | 10 |
+| close | 0 | 10 | 8 | 10 | 0 | 10 |
+| reset | 0 | 10 | 7 | 10 | 0 | 10 |
+| read | 0 | 10 | 6 | 10 | 8 | 10 |
+| wait | 10 | 10 | 10 | 10 | 10 | 10 |
 
-The [repro workflow](../../actions/workflows/repro.yml) runs the same script on
-Linux, Windows and macOS, against `microsoft/debugpy` main and against the fix
-branch. Each job's summary has the table for that run.
+It is a race, so on Windows only some runs hit it.
 
 ## The fix
 
